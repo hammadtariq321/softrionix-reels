@@ -42,6 +42,16 @@
   .btn.ghost { background:#fff; color:var(--ink); }
   footer { text-align:center; color:var(--muted); font-size:14px; margin-top:30px; }
   footer a { color:var(--green); font-weight:700; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background:#fff; font-size:13px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .wrap { max-width:none; padding:0; }
+    pre button { display:none; }
+    pre { padding:12px; }
+    .card { break-inside:avoid; box-shadow:none; margin:12px 0; }
+    .hero img { max-width:420px; margin:0 auto; }
+    a.btn::after { content:" (" attr(href) ")"; font-weight:600; font-size:11px; }
+  }
 </style>
 </head>
 <body>
@@ -68,7 +78,7 @@
 <pre><button onclick="cp(this)">Copy</button>Mujhe ek flat 2D cartoon character SVG mein bana do.
 Pakistani larka, teal kurta, green waistcoat, red muffler.
 Thick dark outline, sirf 6-7 colors.
-Har hissa alag <g> group mein ho, id ke saath:
+Har hissa alag &lt;g&gt; group mein ho, id ke saath:
 head, eyes, eyebrows, mouth, arm-left, arm-right, body, legs.
 Munh ki 3 shapes do: closed, open (bolna), smile.
 Background transparent, size 1080x1920 frame ke liye.</pre>
