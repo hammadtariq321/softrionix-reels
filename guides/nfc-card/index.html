@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC card: full guide | Softrionix</title>
+<meta name="description" content="Step by step guide: NFC visiting card kaise banta hai. Chip, design, print, link likhna aur test.">
+<style>
+  :root { --ink:#111827; --sub:#5b6474; --line:#e6e8ee; --blue:#1a5fd0; --orange:#d9570c; --green:#15803d; --gold:#e9c46a; --bg:#fbf8f5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 17px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { background: linear-gradient(135deg, #1b1f2a, #0b0d12); color: #f8f3e6; border-radius: 24px; padding: 30px 26px; position: relative; overflow: hidden; }
+  header .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--gold); border: 1.5px solid var(--gold); border-radius: 999px; padding: 4px 12px; }
+  header h1 { font-size: 34px; line-height: 1.15; margin: 14px 0 8px; letter-spacing: -.02em; }
+  header p { color: #c9c2b0; }
+  header .wave { position: absolute; right: 22px; top: 22px; width: 54px; height: 54px; }
+  .toc { margin: 22px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { text-decoration: none; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
+  section { background: #fff; border-radius: 20px; padding: 24px 22px; margin-top: 18px; box-shadow: 0 10px 30px rgba(60,40,20,.06); }
+  h2 { font-size: 23px; letter-spacing: -.01em; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  h2 .n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+  h3 { font-size: 17px; margin: 16px 0 6px; }
+  p + p { margin-top: 10px; }
+  ul, ol { padding-left: 22px; margin-top: 8px; } li { margin: 6px 0; }
+  b.o { color: var(--orange); } b.b { color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1.5px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; letter-spacing: .06em; color: var(--sub); text-transform: uppercase; }
+  tr.pick td { background: #eef5ff; }
+  .note { margin-top: 14px; border-left: 4px solid var(--orange); background: #fff6ef; border-radius: 10px; padding: 12px 14px; font-size: 15.5px; }
+  .ok { border-left-color: var(--green); background: #effaf3; }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 10px 0 10px 44px; border-bottom: 1.5px dashed var(--line); margin: 0; }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 9px; width: 30px; height: 30px; border-radius: 9px; background: #e8f0fe; color: var(--blue); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  code { font-family: Consolas, "Courier New", monospace; background: #f2f3f7; border-radius: 6px; padding: 1px 6px; font-size: 15px; }
+  .check li { list-style: none; position: relative; padding-left: 28px; } .check { padding-left: 0; }
+  .check li::before { content: "☐"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .cta { background: linear-gradient(135deg, #1b1f2a, #0b0d12); color: #f8f3e6; }
+  .cta a { display: inline-block; margin-top: 14px; background: #25d366; color: #fff; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 14px; }
+  .cta p { color: #d7d0bf; }
+  footer { text-align: center; color: var(--sub); font-size: 13px; margin-top: 26px; }
+  @media print { body { background: #fff; font-size: 13.5px; } .toc { display: none; } section, header { box-shadow: none; break-inside: avoid; } section { border: 1px solid var(--line); } .wrap { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg class="wave" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7M12 5.5a9.5 9.5 0 0 1 0 13M15.5 3a13 13 0 0 1 0 18"/><circle cx="5" cy="12" r="1.6"/></svg>
+  <span class="tag">FREE GUIDE · SOFTRIONIX</span>
+  <h1>NFC card banta kaise hai?</h1>
+  <p>Chip chunne se le kar phone pe test karne tak. Poora tareeqa, step by step.</p>
+</header>
+
+<nav class="toc">
+  <a href="#kya">Kya hai</a><a href="#chip">1. Chip</a><a href="#card">2. Card lena</a><a href="#design">3. Design + print</a>
+  <a href="#page">4. Profile page</a><a href="#write">5. Link likhna</a><a href="#test">6. Test</a><a href="#checklist">Checklist</a>
+</nav>
+
+<section id="kya">
+  <h2>NFC card asal mein hai kya?</h2>
+  <p>Card ke andar ek <b class="b">chhota sa chip</b> aur us ke gird ek patli si antenna coil hoti hai. Is mein <b>na battery hai, na internet</b>.
+  Jab phone qareeb aata hai, phone ki NFC field hi chip ko chala deti hai, aur phone chip mein save cheez padh leta hai.</p>
+  <p>Chip mein aam taur pe <b class="o">sirf ek link</b> save hota hai. Phone woh link khol deta hai. Asal kaam woh <b>page</b> karta hai jo link pe khulta hai:
+  call, WhatsApp, Instagram, location, "save contact".</p>
+  <div class="note ok"><b>Kaun se phone?</b> iPhone XS aur naye iPhone khud hi card padh lete hain (screen on/unlocked ho). Android pe Settings mein <b>NFC on</b> hona chahiye. Purane iPhone (7 se X) pe Control Center ka "NFC Tag Reader" use karna parta hai.</div>
+</section>
+
+<section id="chip">
+  <h2><span class="n">1</span>Sahi chip chuno</h2>
+  <p>Visiting card ke liye <b>NTAG</b> chips best hain. Ye har NFC wale phone pe chalti hain, iPhone samet.</p>
+  <table>
+    <tr><th>Chip</th><th>Memory</th><th>Kis ke liye</th></tr>
+    <tr><td>NTAG213</td><td>144 bytes</td><td>Ek chhota link. Sab se sasta.</td></tr>
+    <tr class="pick"><td><b>NTAG215</b></td><td>504 bytes</td><td><b>Recommended.</b> Lamba link bhi aa jaata hai, aur thori extra jagah.</td></tr>
+    <tr><td>NTAG216</td><td>888 bytes</td><td>Agar link ke bajaye poora contact (vCard) chip mein hi save karna ho.</td></tr>
+  </table>
+  <div class="note"><b>Avoid:</b> "MIFARE Classic 1K" cards. Ye office/door access ke liye hote hain, aur iPhone pe visiting card ki tarah kaam nahi karte. Khareedte waqt saaf likho: <code>NTAG215 PVC card</code>.</div>
+</section>
+
+<section id="card">
+  <h2><span class="n">2</span>Blank card lo</h2>
+  <ul>
+    <li>Size: standard <b>CR80</b> (ATM card jitna, 85.6 x 54 mm), PVC, chip andar laminated.</li>
+    <li>Kahan se: online marketplaces (search: <code>NTAG215 blank PVC card</code>) ya ID-card / card printing shops.</li>
+    <li>Pehle <b>2-3 sample</b> le kar apne phone pe test karo, phir zyada order karo.</li>
+    <li>Rate supplier aur quantity pe depend karta hai. Order se pehle chip ka naam (NTAG215) aur size confirm karwao.</li>
+  </ul>
+  <div class="note"><b>Metal cards:</b> sada metal card NFC ko block kar deta hai. Metal card sirf woh lo jo khas "NFC metal card" bol ke bikta ho, aur pehle test karo.</div>
+</section>
+
+<section id="design">
+  <h2><span class="n">3</span>Design banao aur print karwao</h2>
+  <h3>Canva / design settings</h3>
+  <ul>
+    <li>Canvas: <b>85.6 x 54 mm</b>. Print shop ko <b>3 mm bleed</b> chahiye hota hai (91.6 x 60 mm), ye un se pooch lo.</li>
+    <li>Saara text aur logo kinare se kam az kam <b>3 mm andar</b> rakho.</li>
+    <li>Export: <b>PDF Print</b> ya 300 DPI PNG.</li>
+    <li>Front pe ek chhota NFC icon aur "Tap to connect" likh do, taake log samjhein card ko phone se touch karna hai.</li>
+    <li>Back pe ek <b>QR code</b> bhi daal do (same link). Jin ke phone mein NFC nahi, woh scan kar lenge.</li>
+  </ul>
+  <h3>Print ke tareeqe</h3>
+  <ul>
+    <li><b>UV print</b> seedha PVC card pe: sab se saaf result. Card printing shops karti hain.</li>
+    <li><b>Kam quantity:</b> plain white NFC card pe printed sticker/overlay laga do.</li>
+    <li>Card pe <b>metallic foil ki bari patch</b> chip ke upar na lagwao. Woh signal kamzor kar sakti hai.</li>
+  </ul>
+</section>
+
+<section id="page">
+  <h2><span class="n">4</span>Profile page tayyar karo</h2>
+  <p>Card mein jo link jaayega, woh yahi page hai. Is pe ye cheezein honi chahiye:</p>
+  <ul>
+    <li><b>Call</b> button: <code>tel:+923001234567</code></li>
+    <li><b>WhatsApp</b> button: <code>https://wa.me/923001234567</code> (country code 92, shuru ka 0 hata do)</li>
+    <li><b>Instagram / Facebook / website</b> links</li>
+    <li><b>Location</b>: Google Maps ka share link</li>
+    <li><b>Save contact</b>: ek <code>.vcf</code> file, taake ek tap mein number phone mein save ho jaaye</li>
+  </ul>
+  <h3>Page kahan banayein?</h3>
+  <ul>
+    <li>Free link-in-bio page (jaldi ban jaata hai)</li>
+    <li>Google Sites (free)</li>
+    <li>Apni mini website, apne domain pe (sab se professional)</li>
+  </ul>
+  <div class="note ok"><b>Pro tip:</b> card mein aisa link likho jo <b>aap ke control</b> mein ho (apna domain ya apna redirect link). Kal number ya page badle to sirf page update karo. Card dobara likhne ki zaroorat nahi parti.</div>
+</section>
+
+<section id="write">
+  <h2><span class="n">5</span>Link card mein likho (NFC Tools app)</h2>
+  <p>"NFC Tools" free app hai, Android aur iPhone dono pe.</p>
+  <ol class="steps">
+    <li>App kholo aur <b>WRITE</b> tab pe jao.</li>
+    <li><b>Add a record</b> → <b>URL / URI</b> chuno.</li>
+    <li>Apna profile page ka link paste karo (<code>https://</code> ke saath) → OK.</li>
+    <li><b>Write</b> dabao. App kahega card qareeb lao.</li>
+    <li>Card ko phone ke NFC wale hisse se lagao: iPhone pe <b>upar ka kinara</b>, Android pe aam taur pe <b>peeche beech mein</b>.</li>
+    <li>"Write complete" aaye to ho gaya ✓</li>
+  </ol>
+  <div class="note"><b>Lock tag (Other → Lock tag):</b> card ko lock karne se koi aur us ka link nahi badal sakta. Lekin ye <b>hamesha ke liye</b> hai, baad mein aap khud bhi nahi badal sakoge. Sirf poori testing ke baad lock karo, aur sirf tab jab link aap ke control wala ho.</div>
+</section>
+
+<section id="test">
+  <h2><span class="n">6</span>Test karo</h2>
+  <ul>
+    <li>Kam az kam <b>ek iPhone aur ek Android</b> pe try karo.</li>
+    <li>iPhone: screen on, card ko phone ke upar wale hisse ke paas lao.</li>
+    <li>Android: NFC on, card ko phone ki pusht ke beech mein lao.</li>
+    <li>Page khule to har button dabao: call, WhatsApp, location, save contact.</li>
+  </ul>
+  <h3>Kaam nahi kar raha?</h3>
+  <table>
+    <tr><th>Masla</th><th>Hal</th></tr>
+    <tr><td>Phone card padhta hi nahi</td><td>NFC on karo, mota/metal cover utaar ke try karo, card ko 2-3 second aahista hilao.</td></tr>
+    <tr><td>Galat page khulta hai</td><td>NFC Tools se dobara likho (agar lock nahi kiya).</td></tr>
+    <tr><td>"Tag not supported"</td><td>Card shayad MIFARE Classic hai. NTAG215 card lo.</td></tr>
+    <tr><td>Link poora nahi aata</td><td>NTAG213 pe link lamba hai. Chhota link use karo ya NTAG215 lo.</td></tr>
+  </table>
+</section>
+
+<section id="checklist">
+  <h2>Checklist</h2>
+  <ul class="check">
+    <li>NTAG215 PVC card, CR80 size (sample test kiya)</li>
+    <li>Design 85.6 x 54 mm, 3 mm bleed, text kinare se 3 mm andar</li>
+    <li>Front pe "Tap to connect", back pe QR code</li>
+    <li>Profile page: call, WhatsApp, Instagram, location, save contact</li>
+    <li>Link apne control mein (domain / redirect)</li>
+    <li>NFC Tools se likha aur "Write complete" aaya</li>
+    <li>iPhone + Android dono pe test</li>
+    <li>Sab theek ho to hi Lock tag (optional)</li>
+  </ul>
+</section>
+
+<section class="cta">
+  <h2>Profile page ya website chahiye?</h2>
+  <p>Softrionix aap ke card ke liye profile page, mini website, apps aur POS bana deta hai.</p>
+  <a href="https://wa.me/923365805015">WhatsApp: 0336 5805015</a>
+</section>
+
+<footer>© Softrionix · Instagram @softrionix</footer>
+</div>
+</body>
+</html>
