@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude morning leads guide</title>
+<meta name="claude:search" content="A step-by-step guide, in Roman Urdu with English prompts, for setting up a Claude scheduled task that finds small businesses needing a website every weekday morning. It has a prompt builder with a Copy button, first-message templates, a daily routine and safety rules. Looks like a bright orange lead sheet with a Monday-to-Friday grid of found leads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday how-to for freelancers, friendly but exact
+   IDEA a morning lead sheet that lands on your desk at 8:00, five weekdays filled
+   PICTURE a Mon-Fri grid of 10 lead dots per day beside a sample lead card
+   COLOUR Softrionix orange field, white, ink, green for found leads
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT orange band with title over the week grid; below, one calm column of steps, the prompt builder, templates */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#15161c,#f3efe9);--sub:light-dark(#5d6270,#b4ada4);--line:light-dark(#e7e3dc,#2f2925);--panel:light-dark(#f7f5f1,#1d1916);--or:#f26e21;--ord:light-dark(#b9480a,#ff9a55);--gr:light-dark(#1f8a4c,#4fd08a);--grbg:light-dark(#e6f6ec,#163322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}
+h2{font-size:clamp(30px,4.4vw,40px);margin-bottom:14px}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--ord)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.hero{background:var(--or);color:#1a0d04}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lede{font-size:19px;max-width:34em;margin-top:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .meta span{background:#1a0d04;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.sheet{background:#fff;color:#15161c;border-radius:22px;padding:22px;box-shadow:0 24px 0 -10px rgba(26,13,4,.25)}
+.sheet .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid #eee7da;padding-bottom:10px;margin-bottom:12px}
+.sheet .clock{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(36px,4.6vw,52px);line-height:1;color:#b9480a;white-space:nowrap}
+.sheet .top small{text-align:right}
+.sheet .top small{color:#5d6270;font-weight:600}
+.week{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.week b{font-weight:700;font-size:15px}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#1f8a4c;display:block}
+.dots i.off{background:#e3ded4}
+.week em{font-style:normal;font-weight:700;color:#1f8a4c;font-size:14px;white-space:nowrap}
+.lead{margin-top:14px;border:2px dashed #f6b98e;border-radius:16px;padding:12px 14px;background:#fff8f2}
+.lead b{display:block}.lead small{color:#5d6270}
+.lead q{display:block;font-style:italic;color:#7a4a26;margin-top:6px}
+.sample{font-size:13px;color:#5d6270;margin:10px 0 0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:8px}
+.need div{background:var(--panel);border-radius:16px;padding:16px 18px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:30px;width:44px;height:44px;border-radius:50%;background:var(--or);color:#1a0d04;display:flex;align-items:center;justify-content:center}
+.builder{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.ctrl{background:var(--panel);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+select,input[type=number]{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:600;font-size:15px;margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:500;cursor:pointer;min-height:40px}
+.chip input{accent-color:var(--or);width:18px;height:18px}
+.code{position:relative;background:light-dark(#1a1714,#0d0b0a);color:#f3efe9;border-radius:16px;padding:18px 18px 18px}
+.code pre{margin:0;white-space:pre-wrap;font:14.5px/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.copy{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--or);color:#1a0d04}
+.copy:focus-visible,.chip:focus-within,select:focus-visible,input:focus-visible{outline:3px solid var(--ord);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.bar span{color:#b4ada4;font-size:14px}
+.tpl{display:grid;gap:16px}
+.tpl .code{background:var(--panel);color:var(--ink)}
+.tpl .bar span{color:var(--sub)}
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px}
+.routine div{border-top:4px solid var(--or);padding-top:10px}
+.routine b{font-family:"Sofia Sans Condensed",sans-serif;font-size:28px;display:block;color:var(--ord)}
+.rules li{margin-bottom:8px}
+.note{background:var(--grbg);border-radius:16px;padding:16px 18px}
+footer{background:#1a0d04;color:#f3efe9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer b{font-family:"Sofia Sans Condensed",sans-serif;font-size:30px}
+footer small{color:#b4ada4;display:block;max-width:40em}
+.alt{background:var(--panel)}
+@media(max-width:760px){.hero .wrap,.builder{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Claude se roz subah 10 leads</h1>
+      <p class="lede">Ek baar scheduled task set karo. Har weekday subah 8 baje Claude internet pe wo chhote business dhoondega jinhein website chahiye, aur har ek ke liye message ki pehli line bhi likh dega.</p>
+      <div class="meta"><span>Setup: 10 minute</span><span>Roz ka kaam: 15 minute</span><span>Claude paid plan</span></div>
+    </div>
+    <div class="sheet" aria-label="Example week of leads">
+      <div class="top"><span class="clock">8:00 AM</span><small>Lead finder · weekdays</small></div>
+      <div class="week" id="week"></div>
+      <div class="lead"><b>Family dental clinic</b><small>Austin, TX · Google page hai, website nahi</small>
+        <q>Hi! Noticed your clinic doesn't have a website yet. I sketched a simple one for you. Can I share it?</q></div>
+      <p class="sample">Sample data, sirf samjhane ke liye.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#need">Kya chahiye</a><a href="#setup">Setup</a><a href="#prompt">Prompt</a><a href="#routine">Roz ka routine</a><a href="#messages">Messages</a><a href="#rules">Kya na karein</a>
+</nav>
+
+<main>
+<section class="band" id="need"><div class="wrap">
+  <h2>Shuru karne se pehle</h2>
+  <div class="need">
+    <div><h3>Claude paid plan</h3><p>Scheduled tasks Claude ke paid plans (Pro ya Max) pe milte hain. Free plan pe ye feature nahi hota.</p></div>
+    <div><h3>Web search on</h3><p>Task ko internet dekhna hai, is liye Claude ki settings mein web search on hona chahiye.</p></div>
+    <div><h3>Aapka ek sample kaam</h3><p>Ek portfolio link ya ek demo website ready rakhein. Client jawab de to dikhane ke liye kuch hona chahiye.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="setup"><div class="wrap">
+  <h2>Setup, 5 kadam mein</h2>
+  <ol class="steps">
+    <li><div><h3>Claude mein naya scheduled task banayein</h3><p>Claude app mein scheduled tasks wala option kholein aur naya task banayein. Menu ka naam app ke version ke saath thora badal sakta hai.</p></div></li>
+    <li><div><h3>Time set karein</h3><p>Schedule: <b>weekdays, 8:00 AM</b>. Apna time zone check kar lein, warna list raat ko aa jayegi.</p></div></li>
+    <li><div><h3>Neeche wala prompt banayein aur paste karein</h3><p>Prompt builder mein apni market, business types aur service chunein, phir <b>Copy</b> dabayein aur task mein paste kar dein.</p></div></li>
+    <li><div><h3>Ek baar abhi chala kar dekhein</h3><p>Task ko manually ek dafa run karein. Agar leads purani hain ya links nahi khulte, prompt mein market ya business type badal kar dobara try karein.</p></div></li>
+    <li><div><h3>Notification on rakhein</h3><p>Task khatam ho to Claude aapko batata hai. Subah chai ke saath list kholein aur routine shuru karein.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band" id="prompt"><div class="wrap">
+  <h2>Prompt builder</h2>
+  <p>Apni cheezein chunein, prompt khud update ho jayega.</p>
+  <div class="builder">
+    <form class="ctrl" id="f" onsubmit="return false">
+      <label for="mk">Market<select id="mk"><option>the US</option><option>the UK</option><option>Canada</option><option>Australia</option><option>the UAE</option><option>Pakistan</option></select></label>
+      <label for="sv">Aap kya bechte hain<select id="sv"><option value="w">Websites</option><option value="g">Google Business Profile / local SEO</option><option value="a">Booking or ordering apps</option><option value="s">Social media management</option></select></label>
+      <fieldset id="ni"><legend>Business types</legend></fieldset>
+      <label for="n">Kitni leads roz<input id="n" type="number" min="3" max="20" value="10"></label>
+    </form>
+    <div class="code">
+      <div class="bar"><span>Prompt (English mein hi rakhein)</span><button class="copy" id="cp" type="button">Copy prompt</button></div>
+      <pre id="out"></pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="routine"><div class="wrap">
+  <h2>Roz ka 15 minute routine</h2>
+  <div class="routine">
+    <div><b>5 min</b><p>List kholein. Har link khud khol kar dekhein ke business asli hai aur abhi bhi active hai.</p></div>
+    <div><b>5 min</b><p>Best 3 se 5 leads chunein. Claude ki likhi pehli line ko apne alfaaz mein thora badlein.</p></div>
+    <div><b>5 min</b><p>Message bhejein aur ek simple sheet mein likh lein: naam, link, kab bheja, jawab aaya ya nahi.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="messages"><div class="wrap">
+  <h2>Messages jo aap bhej sakte hain</h2>
+  <p>Chhote rakhein, pehle message mein link ya price na daalein. Business ka naam aur ek asli detail zaroor likhein.</p>
+  <div class="tpl" id="tpl"></div>
+</div></section>
+
+<section class="band alt" id="rules"><div class="wrap">
+  <h2>Kya na karein</h2>
+  <ul class="rules">
+    <li><b>Spam nahi.</b> Ek business ko ek message, aur sirf ek follow-up. Jo "no" kahe, usay dobara na likhein.</li>
+    <li><b>Har link khud check karein.</b> Claude kabhi kabhi purani post ya galat link de sakta hai. Bina dekhe message na bhejein.</li>
+    <li><b>Platform rules maanein.</b> Facebook groups aur Reddit ke apne rules hote hain. Jahan self-promotion mana hai, wahan comment mein pitch na karein.</li>
+    <li><b>Jhoote claims nahi.</b> Fake reviews, fake portfolio ya "guaranteed customers" jaisi baatein na likhein.</li>
+  </ul>
+  <p class="note">Leads milna aur project milna alag cheezein hain. Ye system aapka dhoondne ka waqt bachata hai, lekin jawab aapke kaam, portfolio aur follow-up pe depend karta hai. Koi result guaranteed nahi.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b>Softrionix</b><small>AI · Websites · Apps. Sawal ho to WhatsApp karein: 0336 5805015</small></div>
+  <small>Ye guide Softrionix ne banayi hai. Claude, Anthropic ka product hai; Softrionix ka Anthropic se koi taaluq nahi.</small>
+</div></footer>
+
+<script>
+{
+const WEEK=[["Pir",10],["Mangal",10],["Budh",10],["Jumeraat",10],["Juma",7]];
+document.getElementById('week').innerHTML=WEEK.map(([d,k])=>`<b>${d}</b><span class="dots">${Array.from({length:10},(_,i)=>`<i class="${i<k?'':'off'}"></i>`).join('')}</span><em>${k} leads</em>`).join('');
+
+const NICHES=["dental clinics","bakeries","salons","gyms","restaurants","contractors","real estate agents","tutors"];
+const ON=new Set(["dental clinics","bakeries","salons","gyms"]);
+const ni=document.getElementById('ni');
+ni.insertAdjacentHTML('beforeend',NICHES.map((x,i)=>`<label class="chip" for="n${i}"><input type="checkbox" id="n${i}" value="${x}" ${ON.has(x)?'checked':''}>${x}</label>`).join(''));
+const SV={w:["a website","a web designer or a new website","a website","no website, or a broken or very outdated one"],
+g:["help with their Google Business Profile or local SEO","help showing up on Google Maps","Google profile help","no Google Business Profile, or one with no photos, hours or replies to reviews"],
+a:["a booking or ordering app","an online booking or ordering system","a booking or ordering app","bookings or orders still taken only by phone or WhatsApp"],
+s:["social media management","someone to run their Instagram or Facebook","social media help","a social page that hasn't posted in months"]};
+const $=id=>document.getElementById(id);
+function build(){
+  const mk=$('mk').value,s=SV[$('sv').value],n=Math.max(3,Math.min(20,parseInt($('n').value,10)||10));
+  const picks=[...ni.querySelectorAll('input:checked')].map(c=>c.value);
+  const types=picks.length?picks.join(', '):'any small local business';
+  return `Every weekday morning, search the web for small businesses in ${mk} that need ${s[0]}. Focus on: ${types}.
+
+Look for:
+- posts from the last 24 hours (Facebook groups, Reddit, Craigslist, local forums, job boards) where a business owner asks for ${s[1]}
+- local businesses with ${s[3]}
+
+Give me exactly ${n} leads, best ones first. For each lead:
+1. Business name, type and city
+2. The link where you found them (only links you have opened and checked)
+3. Why they need ${s[2]}, in one short line
+4. A friendly first message I can send: 2 sentences max, casual, mentions one real detail about their business, no links, no prices, no hard selling
+
+Rules:
+- Skip big chains, franchises and agencies.
+- If you can see earlier runs of this task, don't repeat those businesses.
+- If you find fewer than ${n} real leads, give fewer and say so. Never make up a business, a post or a link.`;
+}
+const out=$('out');
+const render=()=>{out.textContent=build()};
+$('f').addEventListener('input',render);$('f').addEventListener('change',render);render();
+
+const TPL=[["Pehla message","Hi [name]! I came across [business] on [where you found them] and noticed [one real detail, e.g. you don't have a website yet]. I made a quick sample of how a simple site for you could look. Would you like me to send it?"],
+["Follow-up, 3 din baad (sirf ek dafa)","Hi [name], just following up on my message about [business]. No pressure at all. If a website isn't a priority right now, no worries, and good luck with everything!"],
+["Jab wo price poochein","Thanks for asking! For a [3-page] site with [booking / menu / contact form] it's usually [your price] and takes about [X] days. Happy to do a quick 10-minute call to see exactly what you need."]];
+$('tpl').innerHTML=TPL.map(([h,t],i)=>`<div class="code"><div class="bar"><span><b>${h}</b></span><button class="copy" type="button" data-i="${i}">Copy</button></div><pre></pre></div>`).join('');
+[...$('tpl').querySelectorAll('pre')].forEach((p,i)=>{p.textContent=TPL[i][1]});
+
+async function copy(btn,text){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent='Copied ✓'}
+  catch(e){const r=document.createRange();r.selectNodeContents(btn.closest('.code').querySelector('pre'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Select ho gaya, copy karein'}
+  setTimeout(()=>{btn.textContent=old},1800);
+}
+$('cp').addEventListener('click',e=>copy(e.currentTarget,build()));
+$('tpl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)copy(b,TPL[+b.dataset.i][1])});
+}
+</script>
+</body>
+</html>
